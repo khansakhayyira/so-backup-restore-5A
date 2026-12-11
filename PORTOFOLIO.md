@@ -16,7 +16,7 @@ Sistem shell script yang memvalidasi direktori sumber, membuat arsip `.tar.gz` b
 |---|---|---|---|---|
 | Adiva Mayyadah P.P. | 2510512111 | Validasi sumber dan parameter | `8588f84`, `432b9e0` | `https://github.com/adivamayy/so-backup-restore-5A-adiva` |
 | Ahmad Nafis Ridho | 2510512048 | Arsip `.tar.gz`, CPU/memori | `29635a4` | `<URL fork Nafis>` |
-| Khansa Khayyira K. | 2510512059 | Verifikasi SHA-256, pembatasan akses | `f0973fd`, `4ae81ff` | `<URL fork Khansa>` |
+| Khansa Khayyira K. | 2510512059 | Verifikasi SHA-256, pembatasan akses | `f0973fd`, `4ae81ff` | `https://github.com/khansakhayyira/so-backup-restore-5A` |
 | Muhammad Naufal Ghani | 2510512072 | Restore | `f834282` | `<URL fork Naufal>` |
 | Rania Lionar | 2510512085 | Lock, log, laporan, Docker | `cb0ed48`, `126428a` | `<URL fork Rania>` |
 
@@ -44,12 +44,6 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 - Eksperimen permission direktori 700, 704, dan 701 dengan dua akun (`adivamay` dan `penguji`), tercatat di `evidence/mhs1_akun_berbeda.txt` dan `evidence/mhs1_perm_direktori.txt`.
 - `docs/analisis-adiva.md`, `tests/jalankan_semua_uji.sh`, serta finalisasi `README.md` dan `PORTOFOLIO.md`.
 
-**Konsep SO yang saya pelajari**
-- Bit `r` dan `x` pada direktori punya fungsi berbeda. `r` membuka daftar nama, `x` membuka akses ke isi. Backup dengan `tar` memerlukan keduanya.
-- Exit status adalah satu-satunya saluran balik dari proses anak ke proses induk, jadi kode yang berbeda per kegagalan membuat skrip bisa dirangkai dan diuji otomatis.
-- Pemeriksaan izin di shell berlaku untuk pengguna efektif. Pengujian proteksi harus memakai akun non-root, karena `root` melewati pemeriksaan izin.
-- Validasi tidak menghilangkan risiko TOCTOU. Lock hanya mencegah dua backup bersamaan, tidak mencegah proses lain mengubah sumber.
-
 **Kendala dan perbaikan:** Saat memindahkan file dari Windows ke WSL, muncul file Zone.Identifier dan .save yang ikut terdeteksi Git. Saya tambahkan *:Zone.Identifier dan data/ ke .gitignore agar tidak ter-commit, lalu memeriksa git status dan git diff --stat sebelum commit.
 
 **Tautan:** repo pribadi `https://github.com/adivamayy/so-backup-restore-5A-adiva` | branch feat/validasi dan fix/test-validasi| commit `8588f84`, `432b9e0`
@@ -64,9 +58,18 @@ Uji tingkat kelompok: dua proses backup dijalankan bersamaan, proses kedua ditol
 
 ## Bagian Khansa Khayyira K. (2510512059)
 
-**Yang dikerjakan:** `scripts/verify.sh`, `tests/test_verify.sh`, `config/backup-permissions.conf`, `scripts/set_backup_permissions.sh`, `tests/test_permissions.sh`.
-**Refleksi:** `<diisi Khansa>`
-**Fork:** `<URL fork Khansa>` | Commit: `f0973fd`, `4ae81ff`
+**Yang saya kerjakan**
+- `scripts/verify.sh`: mengembangkan script untuk memverifikasi integritas arsip backup menggunakan checksum SHA-256 dengan membandingkan checksum arsip dan file checksum.
+- `tests/test_verify.sh`: membuat pengujian untuk memastikan proses verifikasi berhasil ketika checksum sesuai dan mendeteksi kegagalan ketika isi arsip mengalami perubahan.
+- `config/backup-permissions.conf`: membuat file konfigurasi untuk menentukan pengaturan kepemilikan dan hak akses backup.
+- `scripts/set_backup_permissions.sh`: mengembangkan script untuk menerapkan pengaturan user, group, dan permission berdasarkan konfigurasi.
+- `tests/test_permissions.sh`: membuat pengujian untuk memastikan pengaturan hak akses backup diterapkan sesuai konfigurasi.
+
+**Refleksi:**
+
+Selama pengerjaan proyek ini, salah satu tantangan yang saya hadapi adalah memastikan proses verifikasi checksum dapat membedakan arsip yang masih utuh dengan arsip yang telah mengalami perubahan. Untuk memastikan hal tersebut, saya membuat skenario pengujian positif dan negatif, yaitu memverifikasi arsip dengan checksum yang sesuai serta mengubah isi arsip untuk memastikan sistem dapat mendeteksi ketidaksesuaian checksum. Tantangan lainnya adalah memastikan pengaturan hak akses backup dapat diterapkan sesuai dengan konfigurasi yang telah ditentukan. Saya mengatasinya dengan memisahkan pengaturan dalam file konfigurasi dan menerapkannya melalui script `set_backup_permissions.sh`, kemudian melakukan pengujian untuk memeriksa hasil penerapan permission. Dari proses tersebut, saya belajar bahwa implementasi fitur perlu disertai pengujian pada berbagai kondisi agar kesalahan dapat diketahui dan diperbaiki sebelum fitur digunakan dalam sistem secara keseluruhan.
+
+**Tautan:** repo pribadi `https://github.com/khansakhayyira/so-backup-restore-5A` | Commit: `f0973fd`, `4ae81ff`
 
 ## Bagian Muhammad Naufal Ghani (2510512072)
 
